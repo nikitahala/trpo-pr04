@@ -1,0 +1,3 @@
+<?php
+require __DIR__.'/../src/functions.php';
+$rows=loadEmployees(__DIR__.'/../data/employees.csv'); $departments=array_unique(array_column($rows,'department')); foreach(json_decode(file_get_contents(__DIR__.'/../data/form_cases.json'),true,512,JSON_THROW_ON_ERROR) as $case){ $v=['name'=>$case['name'],'experience'=>(string)$case['experience'],'email'=>'test@example.test','department'=>'Разработка']; if ((!validateInput($v,$departments))!==$case['valid']) throw new RuntimeException($case['case']); echo $case['case']." OK\n"; } if(e('<script>')!=='&lt;script&gt;') throw new RuntimeException('escaping');
